@@ -3,7 +3,7 @@
 Personal portfolio: a technology-driven problem solver's evolving notebook, 
 case studies, and thinking — not a generic developer resume site.
 
-**Start here if you're picking this project back up (human or Claude):**
+
 Read `/docs/PORTFOLIO_VISION.md` first, then `/docs/TODO.md` for current status.
 
 ## Docs
