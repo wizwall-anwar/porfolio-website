@@ -1,0 +1,109 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+backend:
+  name: github
+  repo: wizwall-anwar/porfolio-website
+  branch: main
+
+media_folder: /public/media
+public_folder: /media
+
+collections:
+  - name: notebook
+    label: Notebook
+    label_singular: Notebook Post
+    folder: /content/notebook
+    create: true
+    slug: '{{fields.slug}}'
+    extension: mdx
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug (URL), name: slug, widget: string, hint: 'lowercase-with-hyphens; becomes /notebook/your-slug' }
+      - label: Category
+        name: category
+        widget: select
+        options: ['Building', 'Data & AI', 'Problem Solving', 'Systems & People', 'Learning', 'Career', 'Experiments']
+      - { label: Date, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false }
+      - { label: Status, name: status, widget: select, options: ['published', 'draft'], default: 'draft' }
+      - { label: Body, name: body, widget: markdown }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: /content/projects
+    create: true
+    slug: '{{fields.slug}}'
+    extension: mdx
+    format: frontmatter
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Slug (URL), name: slug, widget: string, hint: 'lowercase-with-hyphens' }
+      - { label: Question, name: question, widget: string }
+      - { label: Status, name: status, widget: select, options: ['complete', 'in-progress', 'archived'] }
+      - { label: Date, name: date, widget: string, hint: 'free-form, e.g. "May 2025"' }
+      - { label: Tags, name: tags, widget: list, field: { label: Tag, name: tag, widget: string } }
+      - { label: Result (one line), name: result, widget: text }
+      - { label: Lesson (one line), name: lesson, widget: text }
+      - { label: Order, name: order, widget: number, value_type: int, hint: 'lower shows first' }
+      - { label: Thumbnail, name: thumbnail, widget: image, required: false }
+      - { label: Body, name: body, widget: markdown, required: false }
+
+  - name: pages
+    label: Pages
+    editor:
+      preview: false
+    files:
+      - name: about
+        label: About Page
+        file: /content/pages/about.md
+        extension: md
+        format: frontmatter
+        fields:
+          - { label: Heading, name: title, widget: string }
+          - { label: Body, name: body, widget: markdown }
+      - name: resume
+        label: Resume
+        file: /content/pages/resume.json
+        fields:
+          - { label: Summary, name: summary, widget: text }
+          - label: Contact
+            name: contact
+            widget: object
+            fields:
+              - { label: Email, name: email, widget: string }
+              - { label: LinkedIn URL, name: linkedin, widget: string }
+              - { label: GitHub URL, name: github, widget: string }
+          - label: Skill Groups
+            name: skillGroups
+            widget: list
+            fields:
+              - { label: Group Label, name: label, widget: string }
+              - { label: Skills, name: skills, widget: list, field: { label: Skill, name: skill, widget: string } }
+          - label: Experience
+            name: experience
+            widget: list
+            fields:
+              - { label: Role, name: role, widget: string }
+              - { label: Organization, name: org, widget: string }
+              - { label: Location, name: location, widget: string }
+              - { label: Dates, name: dates, widget: string }
+              - { label: Bullets, name: bullets, widget: list, field: { label: Bullet, name: bullet, widget: text } }
+          - label: Projects
+            name: projects
+            widget: list
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Meta (right-side label), name: meta, widget: string }
+              - { label: Link (optional), name: href, widget: string, required: false }
+              - { label: Flagged, name: flagged, widget: boolean, required: false, default: false }
+              - { label: Bullets, name: bullets, widget: list, field: { label: Bullet, name: bullet, widget: text } }
+          - label: Education
+            name: education
+            widget: list
+            fields:
+              - { label: Degree, name: degree, widget: string }
+              - { label: Dates, name: dates, widget: string }
+              - { label: Detail, name: detail, widget: string }
+          - { label: Certifications, name: certifications, widget: list, field: { label: Certification, name: item, widget: string } }
+          - { label: Honors & Publications, name: honors, widget: list, field: { label: Entry, name: item, widget: text } }

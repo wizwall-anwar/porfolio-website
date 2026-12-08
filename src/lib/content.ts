@@ -100,3 +100,13 @@ export function getNotebookBySlug(slug: string): ContentItem<NotebookFrontmatter
 export function getNotebookSlugs(): string[] {
   return readAll<NotebookFrontmatter>('notebook').map((i) => i.frontmatter.slug);
 }
+
+// Single-file "page" content (About, Resume) edited via the CMS as one file each.
+export function getPageJson<T>(file: string): T {
+  return JSON.parse(fs.readFileSync(path.join(contentDir, 'pages', file), 'utf-8')) as T;
+}
+
+export function getPageDoc(file: string): { frontmatter: Record<string, unknown>; content: string } {
+  const { data, content } = matter(fs.readFileSync(path.join(contentDir, 'pages', file), 'utf-8'));
+  return { frontmatter: data, content };
+}
