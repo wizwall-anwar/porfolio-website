@@ -35,59 +35,68 @@ export interface ContentItem<T> {
 function getContentFiles(subdir: string): string[] {
   const dir = path.join(contentDir, subdir);
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter((f) => f.endsWith('.mdx') || f.endsWith('.md'));
+  // Ignore _-prefixed files (e.g. _TEMPLATE.mdx) so examples never render.
+  return fs.readdirSync(dir).filter(
+    (f) => (f.endsWith('.mdx') || f.endsWith('.md')) && !f.startsWith('_')
+  );
 }
 
-function readContentFile<T>(subdir: string, filename: string): ContentItem<T> {
-  const filePath = path.join(contentDir, subdir, filename);
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  const { data, content } = matter(raw);
-  return { frontmatter: data as T, content };
+// Returns null instead of throwing, so one malformed MDX file (bad frontmatter,
+// missing slug) is skipped with a warning rather than crashing the whole build.
+// This is what makes editing content directly in GitHub's web UI safe.
+function readContentFile<T extends { slug?: unknown }>(
+  subdir: string,
+  filename: string
+): ContentItem<T> | null {
+  try {
+    const raw = fs.readFileSync(path.join(contentDir, subdir, filename), 'utf-8');
+    const { data, content } = matter(raw);
+    if (typeof data.slug !== 'string' || !data.slug) {
+      console.warn(`[content] Skipping ${subdir}/${filename}: missing or invalid "slug" in frontmatter`);
+      return null;
+    }
+    return { frontmatter: data as T, content };
+  } catch (err) {
+    console.warn(`[content] Skipping ${subdir}/${filename}: ${(err as Error).message}`);
+    return null;
+  }
+}
+
+function readAll<T extends { slug?: unknown }>(subdir: string): ContentItem<T>[] {
+  return getContentFiles(subdir)
+    .map((f) => readContentFile<T>(subdir, f))
+    .filter((item): item is ContentItem<T> => item !== null);
 }
 
 // Projects
 export function getAllProjects(): ContentItem<ProjectFrontmatter>[] {
-  return getContentFiles('projects')
-    .map((f) => readContentFile<ProjectFrontmatter>('projects', f))
-    .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+  return readAll<ProjectFrontmatter>('projects').sort(
+    (a, b) => a.frontmatter.order - b.frontmatter.order
+  );
 }
 
 export function getProjectBySlug(slug: string): ContentItem<ProjectFrontmatter> | null {
-  const files = getContentFiles('projects');
-  for (const f of files) {
-    const item = readContentFile<ProjectFrontmatter>('projects', f);
-    if (item.frontmatter.slug === slug) return item;
-  }
-  return null;
+  return readAll<ProjectFrontmatter>('projects').find((i) => i.frontmatter.slug === slug) ?? null;
 }
 
 export function getProjectSlugs(): string[] {
-  return getContentFiles('projects').map((f) => {
-    const item = readContentFile<ProjectFrontmatter>('projects', f);
-    return item.frontmatter.slug;
-  });
+  return readAll<ProjectFrontmatter>('projects').map((i) => i.frontmatter.slug);
 }
 
 // Notebook
 export function getAllNotebookEntries(): ContentItem<NotebookFrontmatter>[] {
-  return getContentFiles('notebook')
-    .map((f) => readContentFile<NotebookFrontmatter>('notebook', f))
+  return readAll<NotebookFrontmatter>('notebook')
     .filter((item) => item.frontmatter.status === 'published')
-    .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
+    .sort(
+      (a, b) =>
+        new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime()
+    );
 }
 
 export function getNotebookBySlug(slug: string): ContentItem<NotebookFrontmatter> | null {
-  const files = getContentFiles('notebook');
-  for (const f of files) {
-    const item = readContentFile<NotebookFrontmatter>('notebook', f);
-    if (item.frontmatter.slug === slug) return item;
-  }
-  return null;
+  return readAll<NotebookFrontmatter>('notebook').find((i) => i.frontmatter.slug === slug) ?? null;
 }
 
 export function getNotebookSlugs(): string[] {
-  return getContentFiles('notebook').map((f) => {
-    const item = readContentFile<NotebookFrontmatter>('notebook', f);
-    return item.frontmatter.slug;
-  });
+  return readAll<NotebookFrontmatter>('notebook').map((i) => i.frontmatter.slug);
 }
