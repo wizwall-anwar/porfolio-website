@@ -8,23 +8,57 @@
   "skillGroups": [
     {
       "label": "Programming & Data",
-      "skills": ["Python (Pandas, NumPy, Scikit-learn, PyTorch, TensorFlow)", "SQL", "R (dplyr, tidyr, Shiny)"]
+      "skills": [
+        "Python (Pandas, NumPy, Scikit-learn, PyTorch, TensorFlow)",
+        "SQL",
+        "R (dplyr, tidyr, Shiny)"
+      ]
     },
     {
       "label": "Visualization & BI",
-      "skills": ["Tableau", "Power BI", "Streamlit", "Excel (Power Query, PivotTables, XLOOKUP)", "Plotly", "Seaborn", "Matplotlib"]
+      "skills": [
+        "Tableau",
+        "Power BI",
+        "Streamlit",
+        "Excel (Power Query, PivotTables, XLOOKUP)",
+        "Plotly",
+        "Seaborn",
+        "Matplotlib"
+      ]
     },
     {
       "label": "Statistics & ML",
-      "skills": ["Regression", "Classification", "Random Forest", "XGBoost", "LightGBM", "LASSO/Ridge", "Time-Series Forecasting", "A/B Testing", "Hypothesis Testing", "SHAP"]
+      "skills": [
+        "Regression",
+        "Classification",
+        "Random Forest",
+        "XGBoost",
+        "LightGBM",
+        "LASSO/Ridge",
+        "Time-Series Forecasting",
+        "A/B Testing",
+        "Hypothesis Testing",
+        "SHAP"
+      ]
     },
     {
       "label": "Deep Learning",
-      "skills": ["CNNs", "Semantic Segmentation", "Model Quantization & Pruning", "Edge Deployment"]
+      "skills": [
+        "CNNs",
+        "Semantic Segmentation",
+        "Model Quantization & Pruning",
+        "Edge Deployment"
+      ]
     },
     {
       "label": "Tools & Platforms",
-      "skills": ["Git", "Jupyter", "AWS (S3, EC2)", "SQLite/PostgreSQL", "Microsoft Project"]
+      "skills": [
+        "Git",
+        "Jupyter",
+        "AWS (S3, EC2)",
+        "SQLite/PostgreSQL",
+        "Microsoft Project"
+      ]
     }
   ],
   "experience": [
@@ -69,7 +103,8 @@
     {
       "title": "Personal Inflation Analytics Dashboard",
       "meta": "BLS Consumer Price Index · June 2026",
-      "href": null,
+      "href": "",
+      "flagged": false,
       "bullets": [
         "Building an interactive analytics dashboard using BLS Consumer Price Index data that lets users calculate personalized inflation rates by weighting their own spending categories against national trends.",
         "Designed an end-to-end Python pipeline (BLS API ingestion → SQLite → Streamlit deployment) processing 10+ years of CPI category data across 200+ item groups.",
@@ -80,6 +115,7 @@
       "title": "Financial Well-Being Analytics",
       "meta": "CFPB Survey · Aug 2025 – Sept 2025",
       "href": "/work/financial-well-being",
+      "flagged": false,
       "bullets": [
         "Built Python data pipelines to clean, transform, and analyze 6,300+ CFPB survey responses, enabling statistical modeling and feature engineering for financial well-being prediction.",
         "Improved model explanatory power from R² = 0.14 to R² = 0.59 by progressively incorporating economic and behavioral factors into survey-weighted regression models.",
@@ -91,7 +127,7 @@
       "title": "Fast-SCNN for Real-Time Road Segmentation",
       "meta": "Autonomous Vehicle Edge Deployment · May 2025 – Jul 2025",
       "href": "/work/fast-scnn-road-segmentation",
-      "flagged": true,
+      "flagged": false,
       "bullets": [
         "Designed and trained a Fast-SCNN semantic segmentation model in PyTorch for autonomous driving, building an end-to-end pipeline including data preprocessing, model training, evaluation, and edge deployment.",
         "Improved training stability and reduced overfitting through data augmentation, batch normalization, and learning-rate scheduling across training epochs.",
@@ -102,7 +138,8 @@
     {
       "title": "LinkedIn Job Market Analysis",
       "meta": "Medium Blog · April 2025",
-      "href": null,
+      "href": "",
+      "flagged": false,
       "bullets": [
         "Analyzed 124K+ LinkedIn job postings using XGBoost, Random Forest, and LightGBM to identify key salary drivers, finding experience level as the most predictive factor across industries.",
         "Applied SHAP-based model interpretability and industry-level segmentation to quantify the variable impact of experience across tech, healthcare, and finance.",
@@ -113,7 +150,8 @@
     {
       "title": "OCR + Object Detection Tool",
       "meta": "Open-Source · Jun 2023 – Aug 2023",
-      "href": null,
+      "href": "",
+      "flagged": false,
       "bullets": [
         "Built an OCR and object detection tool in Python using PyTesseract and YOLOv5, achieving 95% accuracy on text and symbol extraction for medical equipment.",
         "Designed a custom labeling system to support operational efficiency and security requirements in a specialized medical-imaging context."
