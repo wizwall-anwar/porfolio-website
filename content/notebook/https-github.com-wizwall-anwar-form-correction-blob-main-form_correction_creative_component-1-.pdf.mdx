@@ -1,0 +1,55 @@
+---
+title: A Phone-Only Approach to Exercise Form Feedback and What It Honestly Can (and Can't) Do
+slug: https://github.com/wizwall-anwar/form-correction/blob/main/Form_Correction_Creative_Component(1).pdf
+category: Problem Solving
+date: 2026-12-28
+status: draft
+---
+
+This was my M.S. Creative Component at Iowa State University (Information Systems, 2026). I built and evaluated a phone-only system that gives feedback on squat form, and I asked a narrow question: what can a single camera measure reliably enough to act on, and where must the system refuse instead of guess?
+
+## The problem
+
+Good exercise form prevents injury, but expert feedback is expensive. Phones are everywhere, yet a single camera is the least informative sensor you could pick, so a naive system can be confidently wrong.
+
+## What I built
+
+- **Three deterministic kinematic flags:** knee depth, trunk lean and left-right symmetry, computed from pose landmarks.
+- **A leakage-safe benchmark** on the KIMORE Exercise 5 dataset (75 subjects) with strict subject-level splits.
+- **Synthetic multi-view stress tests** that rotate the skeleton off-plane from 0 to 60 degrees.
+- **A grounded critique layer:** a vision-language model proposes feedback, a verifier rejects any number the detector did not measure, and the system abstains when confidence is low.
+
+The project is written in Python with scikit-learn and MediaPipe/BlazePose, and it has 74 automated tests.
+
+## Results
+
+- The ridge-regression baseline **inverted** the clinician score: Spearman rho = -0.52 (95% CI -0.77 to -0.16). It also failed to beat a predict-the-mean baseline.
+- A per-flag diagnostic showed the flags do carry signal on their own (trunk lean alone: rho = +0.54), so the failure was a diagnosable linear-mixture problem, not an absence of signal.
+- Flag measurements stayed stable under synthetic rotation (about 2 degrees of error up to 60 degrees), but the inversion persisted at every angle.
+- The vision-language model agreed with clinicians no better than chance (Cohen's kappa -0.14 at 0 degrees and +0.14 at 45 degrees).
+
+![Dual-axis line chart over view rotation from 0 to 60 degrees. Mean flag error stays around 2 degrees while the baseline Spearman correlation stays negative.](/media/fig_multi_view_degradation.png)
+
+_Figure 1. Flag measurements are rotation-stable, but the baseline's negative correlation persists at every angle._
+
+![Histograms and confusion matrices comparing the model's bins with clinician bins at 0 and 45 degrees. The model almost never predicts the middle bin.](/media/fig_vlm_distribution.png)
+
+_Figure 2. The vision-language model collapses nearly every sample to the lowest or highest bin and never uses the middle one._
+
+![Stick-figure squat keyframes next to one rejected free-form statement with impossible angles and three grounded statements that quote measured values.](/media/fig_biocoach_safety_exhibit.png)
+
+_Figure 3. The verifier rejects a fabricated claim and lets through only values the detector measured._
+
+## What I took from it
+
+1. **Report the negative result.** The inversion was the most useful finding, because the diagnosis explains why the baseline failed.
+2. **Evaluate without leakage.** Subject-level splits and bootstrap confidence intervals keep the numbers honest.
+3. **Make abstention a design requirement.** A system that says "I can't tell from this view" is safer than one that is confidently wrong.
+4. **Ground every claim in a measurement.** Reliability and validity are reported separately.
+
+The lasting contribution is the evaluation method and a set of claim-discipline rules for phone-only movement feedback, not a leaderboard number.
+
+## Links
+
+- Code: [github.com/wizwall-anwar/form-correction](https://github.com/wizwall-anwar/form-correction)
+- Paper (PDF): [M.S. Creative Component, Iowa State University, 2026\](https://github.com/wizwall-anwar/form-correction/blob/main/Form_Correction_Creative_Component(1).pdf        )
