@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { SectionContainer } from '@/components/layout/SectionContainer';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Tag } from '@/components/shared/Tag';
@@ -42,7 +43,10 @@ export default function WorkPage() {
     .map(({ frontmatter: f }) => ({
       slug: f.slug, question: f.question, status: f.status, result: f.result, tags: f.tags,
     }));
-  const all = [...projects, ...added];
+  // A thumbnail set in /admin shows on the card, even for the hand-built projects
+  // (matched by slug), so any project file can carry one.
+  const thumbs = new Map(getAllProjects().map((p) => [p.frontmatter.slug, p.frontmatter.thumbnail]));
+  const all = [...projects, ...added].map((p) => ({ ...p, thumbnail: thumbs.get(p.slug) }));
 
   return (
     <SectionContainer className="py-16 sm:py-24">
@@ -63,6 +67,17 @@ export default function WorkPage() {
             className="block group"
           >
             <article className="p-6 sm:p-8 rounded-lg border border-border hover:border-accent/40 transition-all duration-200 hover:bg-surface-raised">
+              {project.thumbnail && (
+                <div className="relative aspect-video mb-5 overflow-hidden rounded-md bg-surface-raised">
+                  <Image
+                    src={project.thumbnail}
+                    alt=""
+                    fill
+                    sizes="(min-width: 768px) 768px, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
                 <h2 className="font-display font-semibold text-lg sm:text-xl text-text-primary group-hover:text-accent transition-colors leading-snug max-w-2xl">
                   {project.question}
