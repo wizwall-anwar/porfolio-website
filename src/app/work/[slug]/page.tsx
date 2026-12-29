@@ -4,6 +4,8 @@ import { SectionContainer } from '@/components/layout/SectionContainer';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Tag } from '@/components/shared/Tag';
 import Link from 'next/link';
+import { MDXRemote } from 'next-mdx-remote/rsc';
+import { getProjectBySlug, getProjectSlugs } from '@/lib/content';
 
 // Placeholder project data until MDX content pipeline is built.
 // NOTE: 'fast-scnn-road-segmentation' and 'financial-well-being' now have
@@ -13,7 +15,7 @@ import Link from 'next/link';
 const projectData: Record<string, {
   title: string;
   question: string;
-  status: 'complete' | 'in-progress' | 'archived';
+  status: 'complete' | 'in-progress' | 'archived' | 'idea';
   tags: string[];
   date: string;
 }> = {
@@ -26,8 +28,19 @@ const projectData: Record<string, {
   },
 };
 
+// Projects added in /admin render here too. Skip slugs that own a hand-built route.
+const HAND_BUILT = ['fast-scnn-road-segmentation', 'financial-well-being'];
+
+function getProject(slug: string) {
+  if (projectData[slug]) return projectData[slug];
+  const p = getProjectBySlug(slug);
+  if (!p || HAND_BUILT.includes(slug)) return null;
+  return { ...p.frontmatter, body: p.content };
+}
+
 export async function generateStaticParams() {
-  return Object.keys(projectData).map((slug) => ({ slug }));
+  const added = getProjectSlugs().filter((s) => !HAND_BUILT.includes(s));
+  return [...new Set([...Object.keys(projectData), ...added])].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -36,7 +49,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = projectData[slug];
+  const project = getProject(slug);
   if (!project) return { title: 'Project Not Found' };
   return {
     title: project.title,
@@ -50,7 +63,7 @@ export default async function ProjectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = projectData[slug];
+  const project = getProject(slug);
   if (!project) notFound();
 
   return (
@@ -81,10 +94,14 @@ export default async function ProjectPage({
       </div>
 
       <div className="prose">
-        <p>
-          The full write-up is my M.S. Creative Component.{' '}
-          <Link href="/notebook/form-correction-creative-component">Read it in the Notebook →</Link>
-        </p>
+        {'body' in project ? (
+          <MDXRemote source={project.body} />
+        ) : (
+          <p>
+            The full write-up is my M.S. Creative Component.{' '}
+            <Link href="/notebook/form-correction-creative-component">Read it in the Notebook →</Link>
+          </p>
+        )}
       </div>
     </SectionContainer>
   );

@@ -1,4 +1,4 @@
-type Status = 'complete' | 'in-progress' | 'archived';
+type Status = 'complete' | 'in-progress' | 'archived' | 'idea';
 
 const config: Record<Status, { label: string; className: string }> = {
   complete: {
@@ -8,6 +8,10 @@ const config: Record<Status, { label: string; className: string }> = {
   'in-progress': {
     label: 'In Progress',
     className: 'bg-status-wip-bg text-status-wip',
+  },
+  idea: {
+    label: 'Idea',
+    className: 'bg-surface-raised text-text-secondary',
   },
   archived: {
     label: 'Archived',

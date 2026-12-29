@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SectionContainer } from '@/components/layout/SectionContainer';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Tag } from '@/components/shared/Tag';
+import { getAllProjects } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Work',
@@ -35,6 +36,14 @@ const projects = [
 ];
 
 export default function WorkPage() {
+  // Hand-built case studies above, plus anything added in /admin (deduped by slug).
+  const added = getAllProjects()
+    .filter((p) => !projects.some((h) => h.slug === p.frontmatter.slug))
+    .map(({ frontmatter: f }) => ({
+      slug: f.slug, question: f.question, status: f.status, result: f.result, tags: f.tags,
+    }));
+  const all = [...projects, ...added];
+
   return (
     <SectionContainer className="py-16 sm:py-24">
       <p className="text-eyebrow mb-3">Work</p>
@@ -47,7 +56,7 @@ export default function WorkPage() {
       </p>
 
       <div className="space-y-6">
-        {projects.map((project) => (
+        {all.map((project) => (
           <Link
             key={project.slug}
             href={`/work/${project.slug}`}

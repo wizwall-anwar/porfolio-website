@@ -8,7 +8,7 @@ export interface ProjectFrontmatter {
   title: string;
   slug: string;
   question: string;
-  status: 'complete' | 'in-progress' | 'archived';
+  status: 'complete' | 'in-progress' | 'archived' | 'idea';
   date: string;
   tags: string[];
   result: string;

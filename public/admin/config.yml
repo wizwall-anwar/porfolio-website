@@ -49,7 +49,7 @@ collections:
       - { label: Title, name: title, widget: string }
       - { label: Slug (URL), name: slug, widget: string, hint: 'Short URL name, NOT a link', pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only.'] }
       - { label: Question, name: question, widget: string }
-      - { label: Status, name: status, widget: select, options: ['complete', 'in-progress', 'archived'] }
+      - { label: Status, name: status, widget: select, options: ['idea', 'in-progress', 'complete', 'archived'] }
       - { label: Date, name: date, widget: string, hint: 'free-form, e.g. "May 2025"' }
       - { label: Tags, name: tags, widget: list, field: { label: Tag, name: tag, widget: string } }
       - { label: Result (one line), name: result, widget: text }
