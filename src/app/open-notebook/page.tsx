@@ -1,12 +1,22 @@
 import type { Metadata } from 'next';
 import { SectionContainer } from '@/components/layout/SectionContainer';
+import { NotebookCard } from '@/components/notebook/NotebookCard';
+import { getAllNotebookEntries } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Open Notebook',
   description: 'Working positions, open questions, and ideas under revision — thinking that invites participation.',
 };
 
+const sections = [
+  { type: 'position', title: 'Working Positions' },
+  { type: 'question', title: 'Open Questions' },
+  { type: 'lesson', title: 'Lessons Under Revision' },
+] as const;
+
 export default function OpenNotebookPage() {
+  const entries = getAllNotebookEntries();
+
   return (
     <SectionContainer className="py-16 sm:py-24">
       <p className="text-eyebrow mb-3">Open Notebook</p>
@@ -19,44 +29,28 @@ export default function OpenNotebookPage() {
       </p>
 
       <div className="space-y-8">
-        {/* Working Positions */}
-        <section>
-          <h2 className="font-display font-semibold text-xl mb-6 flex items-center gap-3">
-            <span className="font-mono text-accent text-sm">01</span>
-            Working Positions
-          </h2>
-          <div className="border border-border border-dashed rounded-lg p-8 text-center">
-            <p className="text-text-tertiary font-mono text-sm">
-              Working positions will be added in Phase 6
-            </p>
-          </div>
-        </section>
-
-        {/* Open Questions */}
-        <section>
-          <h2 className="font-display font-semibold text-xl mb-6 flex items-center gap-3">
-            <span className="font-mono text-accent text-sm">02</span>
-            Open Questions
-          </h2>
-          <div className="border border-border border-dashed rounded-lg p-8 text-center">
-            <p className="text-text-tertiary font-mono text-sm">
-              Open questions will be added in Phase 6
-            </p>
-          </div>
-        </section>
-
-        {/* Lessons Under Revision */}
-        <section>
-          <h2 className="font-display font-semibold text-xl mb-6 flex items-center gap-3">
-            <span className="font-mono text-accent text-sm">03</span>
-            Lessons Under Revision
-          </h2>
-          <div className="border border-border border-dashed rounded-lg p-8 text-center">
-            <p className="text-text-tertiary font-mono text-sm">
-              Lessons under revision will be added in Phase 6
-            </p>
-          </div>
-        </section>
+        {sections.map(({ type, title }, i) => {
+          const items = entries.filter((e) => e.frontmatter.openType === type);
+          return (
+            <section key={type}>
+              <h2 className="font-display font-semibold text-xl mb-6 flex items-center gap-3">
+                <span className="font-mono text-accent text-sm">0{i + 1}</span>
+                {title}
+              </h2>
+              {items.length === 0 ? (
+                <div className="border border-border border-dashed rounded-lg p-8 text-center">
+                  <p className="text-text-tertiary font-mono text-sm">Nothing here yet</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {items.map((e) => (
+                    <NotebookCard key={e.frontmatter.slug} frontmatter={e.frontmatter} />
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })}
       </div>
     </SectionContainer>
   );

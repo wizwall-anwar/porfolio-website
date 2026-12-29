@@ -25,6 +25,8 @@ export interface NotebookFrontmatter {
   status: 'published' | 'draft';
   relatedProject?: string;
   references?: string[];
+  // Set to show the post on /open-notebook under the matching heading.
+  openType?: 'position' | 'question' | 'lesson';
 }
 
 export interface ContentItem<T> {

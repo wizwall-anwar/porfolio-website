@@ -80,18 +80,11 @@ export default async function ProjectPage({
         </div>
       </div>
 
-      {/* Placeholder for case study content */}
       <div className="prose">
-        <div className="border border-border border-dashed rounded-lg p-8 text-center">
-          <p className="text-text-tertiary font-mono text-sm mb-2">
-            Case study content will be built in Phase 3
-          </p>
-          <p className="text-text-tertiary text-xs">
-            This page will use the 12-part storytelling structure: Friction → Initial Understanding → 
-            Reframing → Constraints → Approaches → Architecture → Building → Results → 
-            Reflection → What I&apos;d Change → What Happened Next → Visitor Participation
-          </p>
-        </div>
+        <p>
+          The full write-up is my M.S. Creative Component.{' '}
+          <Link href="/notebook/form-correction-creative-component">Read it in the Notebook →</Link>
+        </p>
       </div>
     </SectionContainer>
   );

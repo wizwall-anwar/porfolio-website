@@ -26,6 +26,15 @@ collections:
         options: ['Building', 'Data & AI', 'Problem Solving', 'Systems & People', 'Learning', 'Career', 'Experiments']
       - { label: Date, name: date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false }
       - { label: Status, name: status, widget: select, options: ['published', 'draft'], default: 'draft' }
+      - label: Also show on Open Notebook as
+        name: openType
+        widget: select
+        required: false
+        hint: 'Leave empty for a normal post. Pick one to also list it on the Open Notebook page.'
+        options:
+          - { label: Working Position, value: position }
+          - { label: Open Question, value: question }
+          - { label: Lesson Under Revision, value: lesson }
       - { label: Body, name: body, widget: markdown }
 
   - name: projects
