@@ -19,7 +19,7 @@ collections:
     format: frontmatter
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: Slug (URL), name: slug, widget: string, hint: 'lowercase-with-hyphens; becomes /notebook/your-slug' }
+      - { label: Slug (URL), name: slug, widget: string, hint: 'Short URL name, NOT a link. e.g. my-post-title', pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only. No spaces, slashes or links.'] }
       - label: Category
         name: category
         widget: select
@@ -38,7 +38,7 @@ collections:
     format: frontmatter
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: Slug (URL), name: slug, widget: string, hint: 'lowercase-with-hyphens' }
+      - { label: Slug (URL), name: slug, widget: string, hint: 'Short URL name, NOT a link', pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only.'] }
       - { label: Question, name: question, widget: string }
       - { label: Status, name: status, widget: select, options: ['complete', 'in-progress', 'archived'] }
       - { label: Date, name: date, widget: string, hint: 'free-form, e.g. "May 2025"' }
