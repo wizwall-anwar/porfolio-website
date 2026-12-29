@@ -67,17 +67,13 @@ export default function WorkPage() {
             className="block group"
           >
             <article className="p-6 sm:p-8 rounded-lg border border-border hover:border-accent/40 transition-all duration-200 hover:bg-surface-raised">
-              {project.thumbnail && (
-                <div className="relative aspect-video mb-5 overflow-hidden rounded-md bg-surface-raised">
-                  <Image
-                    src={project.thumbnail}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 768px, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              )}
+              <div className="flex gap-4 sm:gap-5">
+                {project.thumbnail && (
+                  <div className="relative shrink-0 w-16 h-16 sm:w-24 sm:h-24 overflow-hidden rounded-md bg-surface-raised">
+                    <Image src={project.thumbnail} alt="" fill sizes="96px" className="object-cover" />
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
                 <h2 className="font-display font-semibold text-lg sm:text-xl text-text-primary group-hover:text-accent transition-colors leading-snug max-w-2xl">
                   {project.question}
@@ -93,6 +89,8 @@ export default function WorkPage() {
                 {project.tags.map((tag) => (
                   <Tag key={tag}>{tag}</Tag>
                 ))}
+              </div>
+                </div>
               </div>
             </article>
           </Link>
